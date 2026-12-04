@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIVE Lucky Draw</title>
+<style>
+:root{--bg:#120b1e;--panel:#1d1430;--line:#33284a;--gold:#f6c453;--gold2:#ffdf8a;--txt:#f3eefc;--mut:#a99bc4;--pink:#ff6fa8}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+th{white-space:nowrap}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#3a1f5c 0%,var(--bg) 60%) fixed;color:var(--txt)}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+header{text-align:center;margin-bottom:24px}
+.eyebrow{letter-spacing:.3em;font-size:12px;color:var(--gold);font-weight:700}
+h1{margin:8px 0 6px;font-size:clamp(32px,6vw,56px);font-weight:900;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px}
+.stats{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-size:24px;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--mut)}
+.stage{background:linear-gradient(180deg,#24173a,#170f26);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.reel{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;background:#0d0817;border:2px solid var(--gold);margin:0 auto 22px;max-width:640px;box-shadow:inset 0 0 40px rgba(246,196,83,.15),0 0 30px rgba(246,196,83,.15)}
+.reel .tno{font-size:14px;color:var(--gold);letter-spacing:.15em;font-weight:700;min-height:20px}
+.reel .name{font-size:clamp(26px,5vw,44px);font-weight:900;margin-top:6px;word-break:break-all;padding:0 12px}
+.reel .nick{font-size:14px;color:var(--mut);min-height:18px;margin-top:4px}
+.reel.win{animation:pulse 1s ease 3}
+@keyframes pulse{50%{box-shadow:inset 0 0 60px rgba(246,196,83,.4),0 0 60px rgba(246,196,83,.6)}}
+.controls{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.controls label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+input[type=number]{width:64px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0d0817;color:var(--txt);font-size:16px;text-align:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn-main{background:linear-gradient(90deg,var(--gold),#ff9f5a);color:#2a1700;font-size:20px;padding:16px 44px;box-shadow:0 8px 24px rgba(246,196,83,.35)}
+.btn-main:disabled{opacity:.5;cursor:not-allowed}
+.btn-sub{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{color:var(--mut);font-weight:400;font-size:12px}
+ol.winners{margin:0;padding:0;list-style:none;max-height:460px;overflow:auto}
+ol.winners li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:#140d22;margin-bottom:8px;animation:slide .4s ease}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}}
+.medal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--gold);color:#2a1700;flex:none}
+.w-info{flex:1;min-width:0}
+.w-info b{display:block;word-break:break-all}
+.w-info span{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:30px 0}
+.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d0817;color:var(--txt);margin-bottom:10px;font-size:14px}
+.tbl{max-height:460px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid #2a2040;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.won td{background:rgba(246,196,83,.08)}
+tr.won td:first-child{box-shadow:inset 3px 0 var(--gold)}
+.chips{display:flex;gap:3px;flex-wrap:wrap}
+.chip{font-size:10px;padding:2px 5px;border-radius:5px;background:#2c2142;color:var(--gold2);font-variant-numeric:tabular-nums}
+.chip.hit{background:var(--gold);color:#2a1700;font-weight:800}
+.rule{margin-top:20px;font-size:13px;color:var(--mut);line-height:1.7}
+.rule code{background:#0d0817;padding:1px 6px;border-radius:5px;color:var(--gold2)}
+.toolbar{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">LIVE BUYERS LUCKY DRAW</div>
+    <h1>✨ Lucky Draw ✨</h1>
+    <div class="sub" id="period">__PERIOD__ · $100 구매당 응모권 1장</div>
+    <div class="stats">
+      <div class="stat"><b id="sPeople">0</b><span>참여자</span></div>
+      <div class="stat"><b id="sTickets">0</b><span>총 응모권</span></div>
+      <div class="stat"><b id="sWinners">0</b><span>당첨자</span></div>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="reel" id="reel">
+      <div class="tno" id="rTno">READY</div>
+      <div class="name" id="rName">추첨을 시작하세요</div>
+      <div class="nick" id="rNick"></div>
+    </div>
+    <div class="controls">
+      <label>한 번에 <input type="number" id="nPick" min="1" value="1"> 명</label>
+      <label><input type="checkbox" id="noDup" checked> 중복 당첨 제외</label>
+      <button class="btn-main" id="drawBtn">🎁 추첨하기</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🏆 당첨자 <small id="wCount"></small></h2>
+      <ol class="winners" id="winners"><div class="empty">아직 당첨자가 없어요</div></ol>
+    </div>
+    <div class="card">
+      <h2>🎟️ 응모권 현황 <small>구매액(할인 후) 기준</small></h2>
+      <input class="search" id="q" placeholder="아이디 / 닉네임 검색">
+      <div class="tbl"><table>
+        <thead><tr><th>#</th><th>구매자</th><th class="num">구매액</th><th class="num">응모권</th><th>번호</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-sub" id="copyBtn">📋 당첨자 복사</button>
+    <button class="btn-sub" id="csvBtn">⬇️ 당첨자 CSV</button>
+    <button class="btn-sub" id="resetBtn">↺ 초기화</button>
+  </div>
+
+  <div class="rule">
+    <b>응모 규칙</b> · 응모권 = <code>floor(구매액 ÷ 100)</code> — $100 → 1장, $150 → 1장, $190 → 1장, $850 → 8장.<br>
+    응모권 1장마다 추첨 확률이 같습니다 (응모권이 많을수록 당첨 확률↑). 추첨은 브라우저의 암호학적 난수(<code>crypto.getRandomValues</code>)를 씁니다.
+    “중복 당첨 제외”를 켜면 이미 당첨된 사람의 남은 응모권은 다음 추첨에서 빠집니다. 당첨 결과는 이 브라우저에 저장되어 새로고침해도 유지됩니다.
+  </div>
+</div>
+
+<script>
+const BUYERS = __DATA__;
+const KEY = 'luckydraw:__KEY__';
+
+const people = BUYERS.map((b,i)=>({...b, i, tickets: Math.floor(b.amt/100 + 1e-9)})).filter(p=>p.tickets>0);
+const tickets = [];
+people.forEach(p=>{ p.nos=[]; for(let k=0;k<p.tickets;k++){ const no=tickets.length+1; tickets.push({no,p:p.i}); p.nos.push(no);} });
+const byIdx = Object.fromEntries(people.map(p=>[p.i,p]));
+const pad = n=>'#'+String(n).padStart(3,'0');
+const money = n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+let winners = JSON.parse(localStorage.getItem(KEY)||'[]'); // [{no,p,t}]
+const save=()=>localStorage.setItem(KEY,JSON.stringify(winners));
+
+function rand(n){ // unbiased int in [0,n)
+  const max = Math.floor(0x100000000/n)*n, a=new Uint32Array(1);
+  do{ crypto.getRandomValues(a) }while(a[0]>=max);
+  return a[0]%n;
+}
+function pool(){
+  const used=new Set(winners.map(w=>w.no)), wonP=new Set(winners.map(w=>w.p)), noDup=$('noDup').checked;
+  return tickets.filter(t=>!used.has(t.no) && !(noDup && wonP.has(t.p)));
+}
+function $(id){return document.getElementById(id)}
+
+function render(){
+  $('sPeople').textContent=people.length;
+  $('sTickets').textContent=tickets.length;
+  $('sWinners').textContent=winners.length;
+  $('wCount').textContent=winners.length?`${winners.length}명`:'';
+  const ol=$('winners');
+  ol.innerHTML = winners.length? '' : '<div class="empty">아직 당첨자가 없어요</div>';
+  [...winners].reverse().forEach((w,ri)=>{
+    const p=byIdx[w.p], li=document.createElement('li');
+    li.innerHTML=`<div class="medal">${winners.length-ri}</div><div class="w-info"><b>@${esc(p.u)}</b><span>${esc(p.n||'')} · 응모권 ${pad(w.no)} · ${money(p.amt)} (${p.tickets}장)</span></div>`;
+    ol.appendChild(li);
+  });
+  const q=$('q').value.trim().toLowerCase(), wonNos=new Set(winners.map(w=>w.no)), wonP=new Set(winners.map(w=>w.p));
+  $('tbody').innerHTML = people.filter(p=>!q||p.u.toLowerCase().includes(q)||(p.n||'').toLowerCase().includes(q)).map((p,k)=>
+    `<tr class="${wonP.has(p.i)?'won':''}"><td>${p.i+1}</td><td><b>@${esc(p.u)}</b><br><span style="color:var(--mut);font-size:11px">${esc(p.n||'')}${p.st?' · '+esc(p.st):''}</span></td>
+     <td class="num">${money(p.amt)}</td><td class="num"><b style="color:var(--gold2)">${p.tickets}</b></td>
+     <td><div class="chips">${p.nos.map(n=>`<span class="chip ${wonNos.has(n)?'hit':''}">${pad(n)}</span>`).join('')}</div></td></tr>`).join('');
+  $('drawBtn').disabled = drawing || pool().length===0;
+  $('nPick').max = Math.max(1,new Set(pool().map(t=>t.p)).size);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let drawing=false;
+function show(t,final){
+  const p=byIdx[t.p];
+  $('rTno').textContent = final? `🎉 당첨 응모권 ${pad(t.no)} 🎉` : pad(t.no);
+  $('rName').textContent='@'+p.u;
+  $('rNick').textContent=p.n||'';
+}
+function spinOnce(){
+  return new Promise(res=>{
+    const pl=pool(); if(!pl.length) return res(null);
+    const pick=pl[rand(pl.length)];
+    const reel=$('reel'); reel.classList.remove('win');
+    let delay=40, elapsed=0;
+    (function step(){
+      if(elapsed>2800){ show(pick,true); void reel.offsetWidth; reel.classList.add('win'); return res(pick); }
+      show(tickets[rand(tickets.length)],false);
+      elapsed+=delay; delay*=1.07;
+      setTimeout(step,delay);
+    })();
+  });
+}
+async function draw(){
+  if(drawing) return; drawing=true; render();
+  const n=Math.max(1,parseInt($('nPick').value)||1);
+  for(let k=0;k<n;k++){
+    const t=await spinOnce(); if(!t) break;
+    winners.push({no:t.no,p:t.p,t:Date.now()}); save(); burst(); render();
+    if(k<n-1) await new Promise(r=>setTimeout(r,1400));
+  }
+  drawing=false; render();
+}
+
+/* confetti */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+function burst(){
+  const cols=['#f6c453','#ff6fa8','#ffdf8a','#8be9fd','#b28dff','#ffffff'];
+  for(let i=0;i<180;i++)parts.push({x:cv.width/2,y:cv.height*.35,vx:(Math.random()-.5)*28*devicePixelRatio,vy:(-Math.random()*22-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[i%cols.length],a:Math.random()*6,life:0});
+  if(parts.length===180)requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life<160);
+  parts.forEach(p=>{p.vy+=.6*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=.2;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=1-p.life/160;cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+  if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height);
+}
+
+function winnersText(){return winners.map((w,k)=>{const p=byIdx[w.p];return `${k+1}\t@${p.u}\t${p.n||''}\t${pad(w.no)}\t${money(p.amt)}\t${p.tickets}장`}).join('\n')}
+$('drawBtn').onclick=draw;
+$('q').oninput=render;
+$('noDup').onchange=render;
+$('copyBtn').onclick=()=>{navigator.clipboard.writeText(winnersText()).then(()=>{$('copyBtn').textContent='✅ 복사됨';setTimeout(()=>$('copyBtn').textContent='📋 당첨자 복사',1200)})};
+$('csvBtn').onclick=()=>{
+  const rows=[['순서','Username','닉네임','응모권번호','구매액','응모권수','주']].concat(winners.map((w,k)=>{const p=byIdx[w.p];return [k+1,p.u,p.n||'',pad(w.no),p.amt,p.tickets,p.st||'']}));
+  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='lucky_draw_winners.csv';a.click();
+};
+$('resetBtn').onclick=()=>{ if(winners.length && !confirm('당첨 기록을 모두 지울까요?')) return; winners=[];save();$('reel').classList.remove('win');$('rTno').textContent='READY';$('rName').textContent='추첨을 시작하세요';$('rNick').textContent='';render(); };
+render();
+</script>
+</body>
+</html>
