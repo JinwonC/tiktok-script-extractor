@@ -270,7 +270,8 @@ footer .logo{color:var(--cream);margin-bottom:12px;display:inline-block}
 </div>
 
 <script>
-const SLOTS=10, KEY='dalba-spotlight-moneyrush-2026';
+const SLOTS=10, PRELOAD=null, PRELOAD_NOTE='';
+const KEY='dalba-spotlight-moneyrush-2026'+(PRELOAD?'-'+PRELOAD.reduce((s,c)=>s+c.n,0)+'-'+PRELOAD.length:'');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=h=>String(h||'').trim().replace(/^@+/,'').toLowerCase();
@@ -279,6 +280,7 @@ let st=JSON.parse(localStorage.getItem(KEY)||'null')||{creators:[],winners:[],ex
 // creators: [{h, n}]  winners: [{h,t}]  excluded: [handles unchecked in table]
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 let raw=null, drawing=false;
+if(PRELOAD&&!st.creators.length){st.creators=PRELOAD;save()}
 
 /* ---------- import ---------- */
 function parseDelimited(text){
@@ -453,6 +455,7 @@ function tick(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.lif
   if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,fx.width,fx.height)}
 
 resetReel();render();
+if(PRELOAD&&st.creators===PRELOAD||PRELOAD&&st.creators.length===PRELOAD.length)msg(PRELOAD_NOTE);
 </script>
 </body>
 </html>
