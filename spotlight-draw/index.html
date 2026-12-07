@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>d'Alba Spotlight Day Money Rush · Bonus Lucky Draw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0908;--ink2:#14110d;--ink3:#1c1812;
+  --yellow:#dcb416;--yellow-soft:#e9cf5c;--cream:#f4eedf;--mute:#9c9384;--line:rgba(220,180,22,.35);--faint:rgba(220,180,22,.12);
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --sans:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--cream);font-family:var(--sans);font-weight:300;background:var(--ink);min-height:100vh;overflow-x:hidden}
+.beams{position:absolute;top:0;left:0;right:0;height:760px;pointer-events:none;overflow:hidden;z-index:0}
+.beam{position:absolute;top:-60px;width:520px;height:900px;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(233,207,92,.30),rgba(233,207,92,.06) 55%,transparent 80%);
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);mix-blend-mode:screen}
+.beam.l{left:calc(50% - 560px);animation:swayL 9s ease-in-out infinite}
+.beam.r{left:calc(50% + 40px);animation:swayR 11s ease-in-out infinite}
+.beam.c{left:calc(50% - 260px);opacity:.55;animation:swayC 13s ease-in-out infinite}
+@keyframes swayL{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-12deg)}}
+@keyframes swayR{0%,100%{transform:rotate(24deg)}50%{transform:rotate(12deg)}}
+@keyframes swayC{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 72px;position:relative;z-index:1}
+.eyebrow{font-weight:500;letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand .eyebrow{text-align:right}
+@media(max-width:600px){.brand .eyebrow{font-size:9px;letter-spacing:.2em;max-width:60%}}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;color:var(--mute);text-align:center;margin-top:2px}
+
+header.hero{text-align:center;padding:48px 0 34px}
+.script{font-family:var(--script);font-size:clamp(36px,5.4vw,62px);line-height:1;margin-bottom:-2px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,10vw,118px);line-height:.92;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+h1 .y{color:var(--yellow)}
+.hero .meta{margin-top:18px;color:var(--mute);letter-spacing:.24em;text-transform:uppercase;font-size:12px;line-height:1.9}
+.hero .meta b{color:var(--yellow-soft);font-weight:500}
+
+.rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+@media(max-width:820px){.rewards{grid-template-columns:repeat(2,1fr)}}
+.rw{border:1px solid var(--line);padding:16px 12px;text-align:center;background:rgba(20,17,13,.75)}
+.rw small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.rw b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;margin:6px 0 2px}
+.rw span{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.rw.hl{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.rw.hl small,.rw.hl span{color:#3a2e05}
+
+.main{display:grid;grid-template-columns:6fr 5fr;gap:28px}
+@media(max-width:920px){.main{grid-template-columns:1fr}}
+.stage{border:1px solid var(--line);background:linear-gradient(180deg,var(--ink3),var(--ink2));padding:28px;display:flex;flex-direction:column;gap:22px;position:relative}
+.stage::before,.stage::after{content:"✦";position:absolute;color:var(--yellow);font-size:14px;opacity:.8}
+.stage::before{top:10px;left:12px}.stage::after{bottom:10px;right:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{text-align:center;padding:14px 6px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--yellow);line-height:1.1}
+.stat span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.reel{flex:1;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:1px solid var(--yellow);position:relative;padding:24px 16px;background:radial-gradient(420px 170px at 50% 50%,rgba(220,180,22,.09),transparent 70%)}
+.reel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(220,180,22,.25);pointer-events:none}
+.reel .tno{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--yellow);font-weight:500;min-height:16px}
+.reel .name{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.1;margin:12px 0 6px;word-break:break-all}
+.reel .nick{font-size:13px;color:var(--mute);min-height:18px;letter-spacing:.06em}
+.reel.spin .name{color:var(--mute)}
+.reel.win{animation:glow 1.2s ease 3}
+.reel.win .name{color:var(--yellow)}
+@keyframes glow{50%{box-shadow:0 0 0 1px var(--yellow),0 0 60px rgba(220,180,22,.4)}}
+.controls{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{font-family:var(--sans);cursor:pointer;border:0;text-transform:uppercase;letter-spacing:.22em;font-weight:500}
+.btn-main{background:var(--yellow);color:var(--ink);padding:17px 34px;font-size:13px;font-weight:600;border-radius:999px;transition:transform .15s,background .15s}
+.btn-main:hover:not(:disabled){background:var(--yellow-soft);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--yellow);border:1px solid var(--yellow);padding:16px 26px;font-size:12px;border-radius:999px}
+.btn-ghost:hover:not(:disabled){background:rgba(220,180,22,.1)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.btn-sub{background:transparent;color:var(--cream);border:1px solid var(--line);padding:10px 16px;font-size:10.5px}
+.btn-sub:hover{border-color:var(--yellow);color:var(--yellow)}
+
+.slots{border:1px solid var(--line);background:var(--ink2);padding:22px}
+.panel-h{font-family:var(--serif);font-weight:400;font-size:26px;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.panel-h small{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.rule{height:1px;background:var(--line);margin:12px 0 14px}
+.slot-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.slot-list{grid-template-columns:1fr}}
+.slot{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--faint);min-height:62px;position:relative}
+.slot .n{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:16px;color:var(--mute)}
+.slot .who{min-width:0;flex:1}
+.slot .who b{display:block;font-family:var(--serif);font-weight:500;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .who span{font-size:11px;color:var(--mute)}
+.slot.filled{border-color:var(--line);background:rgba(220,180,22,.06);animation:pop .5s ease}
+.slot.filled .n{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+@keyframes pop{from{transform:scale(.96);opacity:.3}}
+.slot .x{position:absolute;top:4px;right:6px;background:none;color:var(--mute);font-size:13px;letter-spacing:0;padding:2px 4px;display:none}
+.slot.filled:hover .x{display:block}
+.slot .x:hover{color:#ff8a7a}
+.slots .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.data{display:grid;grid-template-columns:5fr 7fr;gap:28px;margin-top:28px}
+@media(max-width:920px){.data{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--ink2);padding:22px}
+.drop{border:1px dashed var(--line);padding:22px;text-align:center;cursor:pointer;transition:background .15s}
+.drop:hover,.drop.over{background:rgba(220,180,22,.06)}
+.drop b{font-family:var(--serif);font-weight:400;font-size:19px;display:block;margin-bottom:4px}
+.drop span{font-size:12px;color:var(--mute)}
+label.f{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+select,textarea,.search{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:300 13.5px var(--sans)}
+textarea{min-height:84px;resize:vertical}
+select:focus,textarea:focus,.search:focus{outline:1px solid var(--yellow)}
+.hint{font-size:11.5px;color:var(--mute);line-height:1.6;margin-top:6px}
+.hint a{color:var(--yellow-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:12px;margin-top:10px;color:var(--yellow-soft);min-height:16px}
+.tbl{max-height:520px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--ink2);text-align:left;font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+td{padding:9px 8px;border-bottom:1px solid rgba(220,180,22,.1);vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ent{font-family:var(--serif);font-size:19px;color:var(--yellow)}
+td .pct{font-size:11px;color:var(--mute)}
+tr.won td{background:rgba(220,180,22,.08)}
+tr.won td:first-child{box-shadow:inset 2px 0 var(--yellow)}
+tr.ex td{opacity:.4}
+tr.ex td.tg{opacity:1}
+.tag{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.w{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+input[type=checkbox]{accent-color:var(--yellow);width:15px;height:15px;cursor:pointer}
+.empty{color:var(--mute);font-family:var(--serif);font-style:italic;text-align:center;padding:36px 0;font-size:17px}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:26px 20px 20px;position:relative;background:var(--ink2)}
+.pill{position:absolute;top:-11px;left:20px;background:var(--yellow);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.28em;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.card ol,.card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:#ddd5c2}
+.card li::marker{color:var(--yellow)}
+.card ul.check{list-style:none;padding-left:0}
+.card ul.check li::before{content:"✓";color:var(--yellow);margin-right:9px}
+.card a{color:var(--yellow-soft)}
+footer{margin-top:34px;text-align:center;color:var(--mute);font-size:11.5px;line-height:1.8}
+footer .logo{color:var(--cream);margin-bottom:12px;display:inline-block}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+</style>
+</head>
+<body>
+<div class="beams"><div class="beam l"></div><div class="beam c"></div><div class="beam r"></div></div>
+<canvas id="dust"></canvas>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">d'Alba<small>PIEDMONT</small></div>
+    <div class="eyebrow">Creator Contest · Nov 5 – Dec 4, 2026 (PT)</div>
+  </div>
+
+  <header class="hero">
+    <div class="script">Spotlight Day</div>
+    <h1>Money <span class="y">Rush</span></h1>
+    <div class="meta">Bonus Lucky Draw &nbsp;·&nbsp; <b>$400 × 10 winners</b><br>Drawn LIVE on d'Alba Discord &nbsp;·&nbsp; December 18</div>
+  </header>
+
+  <section class="rewards">
+    <div class="rw"><small>Tier 1</small><b>$2,500</b><span>× 2 top sellers</span></div>
+    <div class="rw"><small>Tier 2</small><b>$1,000</b><span>× 2 top sellers</span></div>
+    <div class="rw"><small>Tier 3</small><b>$500</b><span>× 2 top sellers</span></div>
+    <div class="rw hl"><small>Bonus Lucky Draw</small><b>$400</b><span>× 10 winners</span></div>
+  </section>
+
+  <section class="main">
+    <div class="stage">
+      <div class="stats">
+        <div class="stat"><b id="sCreators">0</b><span>Creators</span></div>
+        <div class="stat"><b id="sEntries">0</b><span>Entries</span></div>
+        <div class="stat"><b id="sWinners">0/10</b><span>Winners</span></div>
+      </div>
+      <div class="reel" id="reel">
+        <div class="tno" id="rTop">Bonus Lucky Draw</div>
+        <div class="name" id="rName">✦ ✦ ✦</div>
+        <div class="nick" id="rSub">Load the entry list below to begin</div>
+      </div>
+      <div class="controls">
+        <button class="btn-main" id="drawOne">Draw next winner</button>
+        <button class="btn-ghost" id="drawAll">Draw all remaining</button>
+      </div>
+    </div>
+
+    <div class="slots">
+      <h2 class="panel-h">Winners <small>$400 each</small></h2>
+      <div class="rule"></div>
+      <div class="slot-list" id="slots"></div>
+      <div class="tools">
+        <button class="btn-sub" id="copyBtn">Copy winners</button>
+        <button class="btn-sub" id="csvBtn">Download CSV</button>
+        <button class="btn-sub" id="resetBtn">Reset draw</button>
+      </div>
+      <div class="hint">Hover a winner and click ✕ to disqualify them (e.g. missing payment details). They are excluded and the slot reopens for a redraw.</div>
+    </div>
+  </section>
+
+  <section class="data">
+    <div class="panel">
+      <h2 class="panel-h">Entry List <small>1 eligible video = 1 entry</small></h2>
+      <div class="rule"></div>
+      <div class="drop" id="drop"><b>Upload .xlsx or .csv</b><span>Drop a file here or click to choose</span></div>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+      <label class="f">…or paste rows (from Sheets / Excel)</label>
+      <textarea id="paste" placeholder="creator&#9;eligible_videos&#10;@creator_one&#9;12&#10;@creator_two&#9;3"></textarea>
+      <div class="row2" style="margin-top:8px"><button class="btn-sub" id="pasteBtn">Load pasted rows</button><button class="btn-sub" id="tplBtn">Download template</button></div>
+      <div id="mapping" hidden>
+        <div class="row2">
+          <div><label class="f">Creator column</label><select id="colCreator"></select></div>
+          <div><label class="f">Entries column</label><select id="colCount"></select></div>
+        </div>
+        <div class="hint">Pick “One row = one video” if each row is a single eligible video; duplicates of the same creator are added up.</div>
+      </div>
+      <label class="f">Exclude (Top Seller winners, ineligible creators)</label>
+      <textarea id="exclude" placeholder="@topseller1, @topseller2 …  (one per line or comma-separated)"></textarea>
+      <div class="hint">One reward per creator: Top Seller winners are not eligible for the Lucky Draw.</div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-h">All Entries <small id="tblMeta"></small></h2>
+      <div class="rule"></div>
+      <input class="search" id="q" placeholder="Search creator">
+      <div class="tbl" style="margin-top:8px"><table>
+        <thead><tr><th>#</th><th>Creator</th><th class="num">Entries</th><th class="num">Odds</th><th>Status</th><th title="Include in draw">In</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="card"><span class="pill">HOW TO JOIN</span>
+      <ol>
+        <li>Click <b>“Join Contest”</b> on EUKA.</li>
+        <li>Join the <a href="https://discord.gg/Gfzea34Pje" target="_blank" rel="noopener">d'Alba Discord community</a>.</li>
+        <li>Post shoppable videos featuring and tagging eligible d'Alba products.</li>
+        <li>Follow this announcement and upcoming guidelines on EUKA.</li>
+      </ol>
+    </div>
+    <div class="card"><span class="pill">VIDEO CHECKLIST</span>
+      <ul class="check">
+        <li>30 seconds or longer</li>
+        <li>You on camera or speaking</li>
+        <li>Actually shows or uses the product</li>
+        <li>Original — no reposts or duplicates</li>
+        <li>Posted Nov 5 – Dec 4 and public until Dec 18</li>
+      </ul>
+    </div>
+    <div class="card"><span class="pill">IMPORTANT</span>
+      <ul>
+        <li>One reward per creator; Top Seller winners are replaced by a new draw.</li>
+        <li>No GMV minimum — the more you post, the more chances.</li>
+        <li>Paid collaboration videos are not eligible.</li>
+        <li>Winners handle applicable taxes (withheld at source) and may be asked for payment details; missing info may forfeit the reward.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">d'Alba<small>PIEDMONT</small></div><br>
+    Every eligible video counts as one entry and each entry has an equal chance. One win per creator.<br>
+    Winners are drawn with the browser's cryptographic random generator. The entry list stays in this browser and is never uploaded.
+  </footer>
+</div>
+
+<script>
+const SLOTS=10, KEY='dalba-spotlight-moneyrush-2026';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=h=>String(h||'').trim().replace(/^@+/,'').toLowerCase();
+
+let st=JSON.parse(localStorage.getItem(KEY)||'null')||{creators:[],winners:[],excluded:[],excludeText:''};
+// creators: [{h, n}]  winners: [{h,t}]  excluded: [handles unchecked in table]
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+let raw=null, drawing=false;
+
+/* ---------- import ---------- */
+function parseDelimited(text){
+  const d=text.includes('\t')?'\t':(text.split('\n')[0].split(';').length>text.split('\n')[0].split(',').length?';':',');
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch=='"'){if(text[i+1]=='"'){cell+='"';i++}else q=false}else cell+=ch}
+    else if(ch=='"')q=true;else if(ch==d){row.push(cell);cell=''}
+    else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&text[i+1]=='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+    else cell+=ch}
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');
+  s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('Could not load the Excel reader. Save the sheet as CSV and try again.'));document.head.appendChild(s)})}
+async function readFile(f){
+  try{
+    if(/\.(csv|tsv|txt)$/i.test(f.name)) return useRows(parseDelimited(await f.text()),f.name);
+    await loadXLSX();
+    const wb=XLSX.read(await f.arrayBuffer());
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+    useRows(rows.filter(r=>r.some(c=>String(c).trim()!=='')),f.name);
+  }catch(e){msg(e.message,true)}
+}
+function useRows(rows,src){
+  if(rows.length<2){msg('No data rows found.',true);return}
+  const head=rows[0].map((h,i)=>String(h).trim()||'Column '+(i+1));
+  raw={head,rows:rows.slice(1),src};
+  const cSel=$('colCreator'),nSel=$('colCount');
+  cSel.innerHTML=head.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('');
+  nSel.innerHTML=`<option value="-1">One row = one video</option>`+head.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('');
+  const ci=head.findIndex(h=>/creator|handle|user|account|tiktok|name|크리에이터|아이디|계정/i.test(h));
+  const ni=head.findIndex(h=>/entr|video|count|qty|eligible|posts?|영상|개수|응모/i.test(h));
+  cSel.value=ci>=0?ci:0;
+  nSel.value=ni>=0&&ni!==+cSel.value&&raw.rows.every(r=>r[ni]===''||!isNaN(parseFloat(r[ni])))?ni:-1;
+  $('mapping').hidden=false;
+  build();
+}
+function build(){
+  if(!raw)return;
+  const ci=+$('colCreator').value, ni=+$('colCount').value, agg=new Map();
+  let skipped=0;
+  for(const r of raw.rows){
+    const disp=String(r[ci]??'').trim(), h=norm(disp);
+    if(!h){skipped++;continue}
+    const n=ni<0?1:Math.floor(parseFloat(String(r[ni]).replace(/,/g,'')));
+    if(!(n>0)){skipped++;continue}
+    const cur=agg.get(h)||{h,d:disp.replace(/^@+/,''),n:0};cur.n+=n;agg.set(h,cur);
+  }
+  if(st.winners.length&&!confirm('Loading a new list clears the current winners. Continue?')){return}
+  st.creators=[...agg.values()].sort((a,b)=>b.n-a.n||a.h.localeCompare(b.h));
+  st.winners=[];st.excluded=[];save();
+  msg(`Loaded ${st.creators.length} creators · ${st.creators.reduce((s,c)=>s+c.n,0)} entries from ${raw.src}${skipped?` · ${skipped} empty/invalid rows skipped`:''}`);
+  resetReel();render();
+}
+function msg(t,bad){const m=$('msg');m.textContent=t;m.style.color=bad?'#ff8a7a':''}
+
+/* ---------- pool & draw ---------- */
+const exText=()=>new Set(st.excludeText.split(/[\s,;]+/).map(norm).filter(Boolean));
+function eligible(){
+  const ex=exText(),off=new Set(st.excluded),won=new Set(st.winners.map(w=>w.h));
+  return st.creators.filter(c=>!ex.has(c.h)&&!off.has(c.h)&&!won.has(c.h));
+}
+function rand(n){const max=Math.floor(0x100000000/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%n}
+function pickWeighted(pool){
+  const total=pool.reduce((s,c)=>s+c.n,0);let r=rand(total);
+  for(const c of pool){if(r<c.n)return{c,entry:r};r-=c.n}
+}
+const byH=h=>st.creators.find(c=>c.h===h);
+function show(c,final,slot){
+  $('rTop').textContent=final?`✦ Winner No. ${String(slot).padStart(2,'0')} · $400 ✦`:'Drawing…';
+  $('rName').textContent='@'+c.d;
+  $('rSub').textContent=`${c.n} ${c.n>1?'entries':'entry'}`;
+}
+function resetReel(){const r=$('reel');r.classList.remove('win','spin');$('rTop').textContent='Bonus Lucky Draw';$('rName').textContent='✦ ✦ ✦';
+  $('rSub').textContent=st.creators.length?'Ready for the draw':'Load the entry list below to begin'}
+function spin(fast){
+  return new Promise(res=>{
+    const pool=eligible();if(!pool.length)return res(null);
+    const {c}=pickWeighted(pool),all=st.creators,reel=$('reel'),slot=st.winners.length+1;
+    reel.classList.remove('win');reel.classList.add('spin');
+    let delay=fast?35:45,elapsed=0,limit=fast?1800:3800;
+    (function step(){
+      if(elapsed>limit){reel.classList.remove('spin');show(c,true,slot);void reel.offsetWidth;reel.classList.add('win');return res(c)}
+      show(all[rand(all.length)],false);elapsed+=delay;delay*=1.075;setTimeout(step,delay);
+    })();
+  });
+}
+async function draw(n){
+  if(drawing)return;drawing=true;render();
+  for(let k=0;k<n&&st.winners.length<SLOTS;k++){
+    const c=await spin(n>1);if(!c)break;
+    st.winners.push({h:c.h,t:Date.now()});save();burst();render();
+    if(k<n-1&&st.winners.length<SLOTS)await new Promise(r=>setTimeout(r,1300));
+  }
+  drawing=false;render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  const pool=eligible(),ex=exText(),off=new Set(st.excluded),wonIdx=new Map(st.winners.map((w,i)=>[w.h,i+1]));
+  const inDraw=st.creators.filter(c=>!ex.has(c.h)&&!off.has(c.h)),inTotal=inDraw.reduce((s,c)=>s+c.n,0);
+  $('sCreators').textContent=inDraw.length;
+  $('sEntries').textContent=inTotal;
+  $('sWinners').textContent=`${st.winners.length}/${SLOTS}`;
+  $('slots').innerHTML=Array.from({length:SLOTS},(_,i)=>{const w=st.winners[i],c=w&&byH(w.h);
+    return c?`<div class="slot filled"><div class="n">${i+1}</div><div class="who"><b>@${esc(c.d)}</b><span>$400 · ${c.n} ${c.n>1?'entries':'entry'}</span></div><button class="x" data-dq="${esc(c.h)}" title="Disqualify & reopen slot">✕</button></div>`
+      :`<div class="slot"><div class="n">${i+1}</div><div class="who"><span>Waiting for the draw</span></div></div>`}).join('');
+  const q=norm($('q').value);
+  const rows=st.creators.filter(c=>!q||c.h.includes(q));
+  $('tbody').innerHTML=st.creators.length?rows.map((c,i)=>{
+    const w=wonIdx.get(c.h),isEx=ex.has(c.h)||off.has(c.h);
+    const odds=!isEx&&inTotal?(c.n/inTotal*100).toFixed(c.n/inTotal<.01?2:1)+'%':'—';
+    const status=w?`<span class="tag w">Winner ${w}</span>`:ex.has(c.h)?'<span class="tag">Excluded</span>':off.has(c.h)?'<span class="tag">Off</span>':'';
+    return `<tr class="${w?'won':''} ${isEx?'ex':''}"><td>${st.creators.indexOf(c)+1}</td><td><b>@${esc(c.d)}</b></td><td class="num ent">${c.n}</td><td class="num pct">${odds}</td><td class="tg">${status}</td>
+      <td class="tg"><input type="checkbox" data-h="${esc(c.h)}" ${off.has(c.h)?'':'checked'} ${w||ex.has(c.h)?'disabled':''}></td></tr>`}).join('')
+    :`<tr><td colspan="6"><div class="empty">No entries loaded yet</div></td></tr>`;
+  $('tblMeta').textContent=st.creators.length?`${st.creators.length} creators`:'';
+  const full=st.winners.length>=SLOTS;
+  $('drawOne').disabled=drawing||!pool.length||full;
+  $('drawAll').disabled=drawing||!pool.length||full;
+  $('drawAll').textContent=`Draw all remaining (${Math.max(0,Math.min(SLOTS-st.winners.length,pool.length))})`;
+}
+
+/* ---------- events ---------- */
+$('drawOne').onclick=()=>draw(1);
+$('drawAll').onclick=()=>draw(SLOTS-st.winners.length);
+$('q').oninput=render;
+$('exclude').value=st.excludeText;
+$('exclude').oninput=e=>{st.excludeText=e.target.value;save();render()};
+$('colCreator').onchange=$('colCount').onchange=build;
+$('tbody').onchange=e=>{const h=e.target.dataset.h;if(!h)return;const s=new Set(st.excluded);e.target.checked?s.delete(h):s.add(h);st.excluded=[...s];save();render()};
+$('slots').onclick=e=>{const h=e.target.dataset.dq;if(!h||drawing)return;const c=byH(h);
+  if(!confirm(`Disqualify @${c.d}? They will be excluded and the slot reopens for a redraw.`))return;
+  st.winners=st.winners.filter(w=>w.h!==h);st.excluded=[...new Set([...st.excluded,h])];save();resetReel();render()};
+const drop=$('drop'),file=$('file');
+drop.onclick=()=>file.click();
+file.onchange=()=>{if(file.files[0])readFile(file.files[0]);file.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])};
+$('pasteBtn').onclick=()=>{const t=$('paste').value.trim();if(!t)return msg('Paste rows first.',true);
+  let rows=parseDelimited(t);
+  if(rows[0]&&rows[0].length>1&&!isNaN(parseFloat(rows[0][1])))rows=[['creator','eligible_videos'],...rows];
+  else if(rows[0]&&rows[0].length===1&&rows.length>1&&!/creator|handle|user/i.test(rows[0][0]))rows=[['creator'],...rows];
+  useRows(rows,'pasted rows')};
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=name;a.click()}
+$('tplBtn').onclick=()=>dl('spotlight_lucky_draw_template.csv','creator,eligible_videos\n@creator_one,12\n@creator_two,3\n');
+const wRows=()=>st.winners.map((w,i)=>{const c=byH(w.h);return[i+1,'@'+c.d,c.n,'$400']});
+$('copyBtn').onclick=()=>navigator.clipboard.writeText(wRows().map(r=>r.join('\t')).join('\n')).then(()=>{$('copyBtn').textContent='Copied ✓';setTimeout(()=>$('copyBtn').textContent='Copy winners',1300)});
+$('csvBtn').onclick=()=>dl('spotlight_lucky_draw_winners.csv',[['Winner','Creator','Entries','Reward'],...wRows()].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'));
+$('resetBtn').onclick=()=>{if(st.winners.length&&!confirm('Clear all winners? (The entry list and exclusions stay.)'))return;st.winners=[];save();resetReel();render()};
+
+/* ---------- confetti & dust ---------- */
+const dpr=devicePixelRatio||1,fx=$('fx'),cx=fx.getContext('2d'),du=$('dust'),dx=du.getContext('2d');let parts=[],motes=[];
+function size(){for(const cv of [fx,du]){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}
+  motes=Array.from({length:Math.round(innerWidth/20)},()=>({x:Math.random()*du.width,y:Math.random()*du.height,r:(.5+Math.random()*1.5)*dpr,v:(.1+Math.random()*.35)*dpr,ph:Math.random()*6}))}
+size();addEventListener('resize',size);
+(function dust(){dx.clearRect(0,0,du.width,du.height);
+  for(const m of motes){m.y-=m.v;m.ph+=.01;m.x+=Math.sin(m.ph)*.25*dpr;if(m.y<-4){m.y=du.height+4;m.x=Math.random()*du.width}
+    dx.globalAlpha=.3+.35*Math.sin(m.ph*3);dx.fillStyle='#e9cf5c';dx.beginPath();dx.arc(m.x,m.y,m.r,0,7);dx.fill()}
+  requestAnimationFrame(dust)})();
+function burst(){const cols=['#dcb416','#e9cf5c','#f4eedf','#b8930c','#fff6cf'],start=!parts.length;
+  for(let i=0;i<200;i++)parts.push({x:fx.width/2,y:fx.height*.38,vx:(Math.random()-.5)*30*dpr,vy:(-Math.random()*22-6)*dpr,r:(3+Math.random()*6)*dpr,c:cols[i%cols.length],a:Math.random()*6,s:i%4,life:0});
+  if(start)requestAnimationFrame(tick)}
+function shape(p){const r=p.r;if(p.s===0){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.fill()}
+  else if(p.s===1){cx.font=`600 ${r*2.4}px Georgia`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('$',0,0)}
+  else cx.fillRect(-r/2,-r/5,r,r/2.5)}
+function tick(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life<170);
+  for(const p of parts){p.vy+=.55*dpr;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=.13;p.life++;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=1-p.life/170;cx.fillStyle=p.c;shape(p);cx.restore()}
+  if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,fx.width,fx.height)}
+
+resetReel();render();
+</script>
+</body>
+</html>
